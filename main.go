@@ -711,14 +711,6 @@ func runNumber(args []string) {
 		return
 	}
 
-	if run == "git" {
-		// Check if the first remaining arg is a known git command
-		// If not, we might want to run ID with these as pathspecs
-		// but git-number.pl does this:
-		// if ($run eq 'git' && scalar @ARGV == 0) { ... exit run_cmd(git-id ...) }
-		// Wait, my i loop already consumed options.
-	}
-
 	cache, _ := readCache()
 	fileFor := make(map[string]string)
 	if cache != nil {
