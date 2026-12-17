@@ -295,15 +295,15 @@ var (
 	reFileEntry = regexp.MustCompile(`([\t ])(\S)`)
 
 	// Handle optional ANSI escapes before the tab
-	reANSI = `(?:\x1b\[[0-9;]*m)*`
-	reHashTab   = regexp.MustCompile(`^(` + reANSI + `)#\t`)
-	reTab       = regexp.MustCompile(`^(` + reANSI + `)\t`)
+	reANSI    = `(?:\x1b\[[0-9;]*m)*`
+	reHashTab = regexp.MustCompile(`^(` + reANSI + `)#\t`)
+	reTab     = regexp.MustCompile(`^(` + reANSI + `)\t`)
 
 	reNumber = regexp.MustCompile(`^[0-9]+$`)
-	reRange = regexp.MustCompile(`^([1-9]+)-([0-9]+)$`)
+	reRange  = regexp.MustCompile(`^([1-9]+)-([0-9]+)$`)
 
 	reNormal = regexp.MustCompile(`^#?([0-9]+)\t([^:]+:\s+)?(.*)`)
-	reShort = regexp.MustCompile(`^([0-9]+)\s+([^ ]+)\s+(.*)`)
+	reShort  = regexp.MustCompile(`^([0-9]+)\s+([^ ]+)\s+(.*)`)
 
 	reNeedEscape = regexp.MustCompile("([`$\"])")
 )
@@ -578,7 +578,6 @@ func processAndCacheLine(line string, id *int, statusStyle string, isColumnar bo
 		// git-id.pl:
 		// if ($line =~ /#\t/) { $line =~ s/#\t/#$c\t/; $c += 1; }
 		// elsif ($line =~ /\t/) { $line =~ s/\t/$c\t/; $c += 1; }
-
 
 		if matches := reHashTab.FindStringSubmatch(line); matches != nil {
 			ansiPrefix := matches[1]
