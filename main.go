@@ -108,6 +108,11 @@ func readCache() (*Cache, error) {
 				}
 			}
 
+			renamedArrowIdx := strings.LastIndex(entry.Filename, " -> ")
+			if renamedArrowIdx > 1 {
+				entry.Filename = entry.Filename[renamedArrowIdx+len(" -> "):]
+			}
+
 			if needFixDir {
 				absPath := filepath.Join(cache.CWD, entry.Filename)
 				relPath, err := filepath.Rel(currentCWD, absPath)
