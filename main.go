@@ -461,6 +461,17 @@ SEE ALSO
 	}
 	cmd.Wait()
 
+	shortWidth := 0
+	if statusStyle == "--short" {
+		count := 0
+		for _, line := range lines {
+			if shortStatusEntry(line) {
+				count++
+			}
+		}
+		shortWidth = len(strconv.Itoa(count))
+	}
+
 	id := 1
 	seenUntracked := false
 	var untrackedLines []string
@@ -512,7 +523,7 @@ SEE ALSO
 			}
 		}
 
-		fmt.Println(processAndCacheLine(line, &id, statusStyle, false, 0, cacheFile))
+		fmt.Println(processAndCacheLine(line, &id, statusStyle, shortWidth, cacheFile))
 	}
 
 	// Final check if untracked lines were at the very end
@@ -577,7 +588,11 @@ func decolorize(s string) string {
 	return b.String()
 }
 
-func processAndCacheLine(line string, id *int, statusStyle string, isColumnar bool, rowOffset int, cacheFile *os.File) string {
+func shortStatusEntry(line string) bool {
+	return line != "" && !strings.HasPrefix(line, "#")
+}
+
+func processAndCacheLine(line string, id *int, statusStyle string, shortWidth int, cacheFile *os.File) string {
 	processedLine := line
 	if statusStyle == "default" {
 		// git-id.pl:
@@ -594,9 +609,11 @@ func processAndCacheLine(line string, id *int, statusStyle string, isColumnar bo
 			*id++
 		}
 	} else if statusStyle == "--short" {
-		if !strings.HasPrefix(line, "#") && line != "" {
-			processedLine = fmt.Sprintf("{%d} %s", *id, line)
+		if shortStatusEntry(line) {
+			cacheLine(fmt.Sprintf("{%d} %s", *id, line), cacheFile)
+			processedLine = fmt.Sprintf("%*d %s", shortWidth, *id, line)
 			*id++
+			return processedLine
 		}
 	}
 
